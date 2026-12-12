@@ -1,0 +1,231 @@
+% =====================================================================
+% SEZIONE DA INSERIRE NEL CAPITOLO "I dataset" (amain.tex)
+% Posizione: dopo il dataset "Temperatura e precipitazione ..." e
+% prima di \chapter{Metodo di analisi comune}.
+% Inserimento:  \input{capitoli/dataset_rifiuti}
+% Cercare "[" + "verificare" per trovare i punti da controllare.
+% =====================================================================
+
+% Segnalibro rosso per i punti da controllare (rimuoverlo nella versione finale)
+\providecommand{\verifica}[1]{\textcolor{red}{\textbf{[#1]}}}
+
+\section{Il dataset \textit{Rifiuti urbani e raccolta differenziata in Puglia}}
+\label{sec:ds-rifiuti}
+
+\subsection{Fonti e perimetro}
+Il dataset è pubblicato dalla Regione Puglia ed è alimentato dall'Osservatorio Regionale dei Rifiuti, che raccoglie le comunicazioni trasmesse mensilmente per via telematica da ciascun Comune pugliese e le elabora a livello di Area di Raccolta Ottimale (ARO), Provincia e Regione. Il portale di riferimento è reperibile al seguente indirizzo: \url{https://pugliacon.regione.puglia.it/orp/public/dashboard} \verifica{verificare che sia l'indirizzo da cui sono stati scaricati i file}.
+
+Il dataset è costituito da 15 file (14 in formato Excel e 1 in formato CSV) e riguarda i rifiuti solidi urbani (RSU). Il periodo coperto va dal 2006 al luglio 2026, con granularità temporale mensile o annuale a seconda del file, mentre la granularità territoriale può essere il Comune, l'ARO, la Provincia o l'intera Regione. Tutti i quantitativi sono espressi in chilogrammi. La licenza del dataset è \verifica{indicare la licenza riportata sul portale}.
+
+I file possono essere raggruppati in tre categorie:
+\begin{itemize}
+  \item \textbf{dati quantitativi sui rifiuti}: totali di raccolta differenziata, di rifiuti indifferenziati e di RSU prodotti, a livello comunale, di ARO, provinciale e regionale, e la ripartizione della raccolta differenziata per frazione merceologica;
+  \item \textbf{dati di processo}: esito della trasmissione mensile dei dati da parte dei Comuni, ultime comunicazioni validate ed elenco degli impianti di trattamento con il codice CER del rifiuto trattato;
+  \item \textbf{dati di contesto}: atti normativi (bonifica, ecotassa, governance, Piano Regionale di Gestione dei Rifiuti Urbani, rifiuti speciali) e buone pratiche segnalate.
+\end{itemize}
+
+La Tabella~\ref{tab:rif-file} riporta il contenuto di ciascun file. La dashboard descritta nel Capitolo~\ref{cap:tableau-dashboard} utilizza il file \texttt{rsu\_\allowbreak diff\_\allowbreak x\_\allowbreak gruppi.xlsx}.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\textwidth}{@{}
+  >{\raggedright\arraybackslash}p{4.1cm}
+  >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}p{2.6cm}
+  l r
+@{}}
+  \caption{File che compongono il dataset \textit{Rifiuti urbani e raccolta differenziata in Puglia}}
+  \label{tab:rif-file} \\
+  \toprule
+  \textbf{File} & \textbf{Contenuto} & \textbf{Granularità} & \textbf{Periodo} & \textbf{Record} \\
+  \midrule
+  \endfirsthead
+
+  \multicolumn{5}{@{}l}{\footnotesize\textit{Continua dalla pagina precedente}} \\
+  \toprule
+  \textbf{File} & \textbf{Contenuto} & \textbf{Granularità} & \textbf{Periodo} & \textbf{Record} \\
+  \midrule
+  \endhead
+
+  \midrule
+  \multicolumn{5}{r@{}}{\footnotesize\textit{Continua nella pagina successiva}} \\
+  \endfoot
+
+  \bottomrule
+  \endlastfoot
+
+  \texttt{rsu\_\allowbreak puglia.xlsx} & Totali annui regionali: raccolta differenziata, indifferenziata, RSU, scarti e percentuale di raccolta differenziata & Regione, annuale & 2007--2026 & \num{20} \\
+  \addlinespace
+  \texttt{rifiuti\_\allowbreak x\_\allowbreak tipologia.xlsx} & Stessi indicatori di \texttt{rsu\_\allowbreak puglia} per Provincia. Nonostante il nome, non contiene il dettaglio per tipologia & Provincia, annuale & 2006--2026 & \num{127} \\
+  \addlinespace
+  \texttt{rsu\_\allowbreak diff\_\allowbreak x\_\allowbreak gruppi.xlsx} & Raccolta differenziata ripartita in 21 frazioni merceologiche & Provincia, annuale & 2010--2022 & \num{46} \\
+  \addlinespace
+  \texttt{rsu\_\allowbreak per\_\allowbreak aro.xlsx} & Totali annui per ARO & ARO (38), annuale & 2006--2026 & \num{787} \\
+  \addlinespace
+  \texttt{rsu\_\allowbreak per\_\allowbreak aro\_\allowbreak mese.xlsx} & Totali mensili per ARO, con il codice del bacino & ARO (38), mensile & 2006--2026 & \num{8959} \\
+  \addlinespace
+  \texttt{rsu\_\allowbreak per\_\allowbreak comune\_\allowbreak mese.xlsx} & Totali mensili per Comune & Comune (259 denominazioni), mensile & 2006--2026 & \num{55614} \\
+  \addlinespace
+  \texttt{stato\_\allowbreak comunicazioni.xlsx} & Esito della trasmissione mensile dei dati da parte di ciascun Comune (SI/NO): \num{266} comunicazioni risultano non trasmesse & Comune, mensile & 2006--2026 & \num{55615} \\
+  \addlinespace
+  \texttt{ultime\_\allowbreak comunicazioni.xlsx} & Ultime comunicazioni validate, con la produzione pro capite & Comune & luglio 2026 & \num{15} \\
+  \addlinespace
+  \texttt{elenco\_\allowbreak impianti.csv} & Impianti di trattamento, Comune e Provincia di ubicazione, rifiuto trattato (codice CER) & Impianto & --- & \num{6307} \\
+  \addlinespace
+  \texttt{normative\_\allowbreak *.xlsx} (5 file) & Atti normativi: bonifica (4), ecotassa (80), governance (2), PRGRU (8), rifiuti speciali (1) & --- & --- & \num{95} \\
+  \addlinespace
+  \texttt{buone\_\allowbreak pratiche.xlsx} & Buone pratiche segnalate (titolo e date di creazione e aggiornamento) & --- & 2016--2026 & \num{14} \\
+\end{xltabular}
+}
+
+\subsection{Dizionario delle variabili}
+\label{sec:rif-dizionario}
+
+\subsubsection{File \texttt{rsu\_\allowbreak diff\_\allowbreak x\_\allowbreak gruppi.xlsx}}
+Il file contiene 46 record e 25 variabili: la Provincia, l'anno, il totale della raccolta differenziata e le 21 frazioni merceologiche che lo compongono. In ogni record la somma delle frazioni coincide con il totale della raccolta differenziata. Ogni record corrisponde a una coppia Provincia--anno.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\textwidth}{@{}
+  >{\raggedright\arraybackslash}p{4.5cm}
+  l l X
+@{}}
+  \caption{Dizionario delle variabili del file \texttt{rsu\_\allowbreak diff\_\allowbreak x\_\allowbreak gruppi.xlsx}}
+  \label{tab:rif-gruppi} \\
+  \toprule
+  \textbf{Variabile} & \textbf{Tipo} & \textbf{Unità} & \textbf{Descrizione} \\
+  \midrule
+  \endfirsthead
+
+  \multicolumn{4}{@{}l}{\footnotesize\textit{Continua dalla pagina precedente}} \\
+  \toprule
+  \textbf{Variabile} & \textbf{Tipo} & \textbf{Unità} & \textbf{Descrizione} \\
+  \midrule
+  \endhead
+
+  \midrule
+  \multicolumn{4}{r@{}}{\footnotesize\textit{Continua nella pagina successiva}} \\
+  \endfoot
+
+  \bottomrule
+  \endlastfoot
+
+  \texttt{denominazione} & Testo & --- & Provincia di riferimento (Bari, Barletta Andria Trani, Brindisi, Foggia, Lecce, Taranto) \\
+  \texttt{cod\_\allowbreak provincia} & Numero & Codice & Codice numerico della Provincia (71 Foggia, 72 Bari, 73 Taranto, 74 Brindisi, 75 Lecce, 110 Barletta-Andria-Trani) \\
+  \texttt{anno} & Numero & Anno & Anno di riferimento \\
+  \texttt{tot\_\allowbreak diff} & Decimale & kg & Totale della raccolta differenziata nell'anno \\
+  \texttt{frazione\_\allowbreak organica} & Decimale & kg & Frazione organica (umido) \\
+  \texttt{giardini} & Decimale & kg & Rifiuti da giardini e parchi (sfalci e potature) \\
+  \texttt{carta} & Decimale & kg & Carta e cartone \\
+  \texttt{vetro} & Decimale & kg & Vetro \\
+  \texttt{plastica} & Decimale & kg & Plastica \\
+  \texttt{legno} & Decimale & kg & Legno \\
+  \texttt{metallo} & Decimale & kg & Metallo \\
+  \texttt{tessili} & Decimale & kg & Rifiuti tessili \\
+  \texttt{beni\_\allowbreak durevoli} & Decimale & kg & Rifiuti di beni durevoli \\
+  \texttt{multimateriale} & Decimale & kg & Raccolta multimateriale (più materiali raccolti insieme) \\
+  \texttt{farmaci} & Decimale & kg & Farmaci scaduti \\
+  \texttt{contenitori\_\allowbreak tfc} & Decimale & kg & Contenitori etichettati T e/o F \\
+  \texttt{contenitori\_\allowbreak e\_\allowbreak accumulatori} & Decimale & kg & Contenitori e accumulatori \\
+  \texttt{vernici\_\allowbreak inchiostri\_\allowbreak adesivi\_\allowbreak resine} & Decimale & kg & Vernici, inchiostri, adesivi e resine \\
+  \texttt{oli\_\allowbreak vegetali} & Decimale & kg & Oli e grassi commestibili \\
+  \texttt{oli\_\allowbreak minerali} & Decimale & kg & Oli minerali \\
+  \texttt{penumatici\_\allowbreak usati} & Decimale & kg & Pneumatici usati (il nome della colonna riporta un refuso: \textit{penumatici}) \\
+  \texttt{rifiuti\_\allowbreak urbani\_\allowbreak misti} & Decimale & kg & Rifiuti urbani misti conteggiati nella raccolta differenziata \\
+  \texttt{ingombranti\_\allowbreak a\_\allowbreak recupero} & Decimale & kg & Rifiuti ingombranti avviati a recupero \\
+  \texttt{inerti\_\allowbreak da\_\allowbreak c\_\allowbreak d} & Decimale & kg & Inerti da costruzione e demolizione \\
+  \texttt{altro} & Decimale & kg & Altre frazioni non classificate \\
+\end{xltabular}
+}
+
+\subsubsection{Variabili degli altri file}
+Gli altri file quantitativi condividono un insieme ristretto di variabili, che cambiano nome da un file all'altro, come riportato in Tabella~\ref{tab:rif-altre}.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\textwidth}{@{}
+  >{\raggedright\arraybackslash}p{4.2cm}
+  l l X
+@{}}
+  \caption{Variabili ricorrenti negli altri file del dataset}
+  \label{tab:rif-altre} \\
+  \toprule
+  \textbf{Variabile} & \textbf{Tipo} & \textbf{Unità} & \textbf{Descrizione} \\
+  \midrule
+  \endfirsthead
+
+  \multicolumn{4}{@{}l}{\footnotesize\textit{Continua dalla pagina precedente}} \\
+  \toprule
+  \textbf{Variabile} & \textbf{Tipo} & \textbf{Unità} & \textbf{Descrizione} \\
+  \midrule
+  \endhead
+
+  \midrule
+  \multicolumn{4}{r@{}}{\footnotesize\textit{Continua nella pagina successiva}} \\
+  \endfoot
+
+  \bottomrule
+  \endlastfoot
+
+  \texttt{provincia}, \texttt{aro}, \texttt{comune}, \texttt{denominazione} & Testo & --- & Unità territoriale a cui si riferisce il record, a seconda del file \\
+  \texttt{anno} & Numero & Anno & Anno di riferimento (file annuali) \\
+  \texttt{mese}, \texttt{data} & Testo & mm/aaaa & Mese di riferimento (file mensili) \\
+  \texttt{cod\_\allowbreak bacino} & Testo & --- & Codice del bacino dell'ARO (ad esempio BA1); il prefisso indica la Provincia \\
+  \texttt{tot\_\allowbreak diff}, \texttt{tot\_\allowbreak diff\_\allowbreak anno}, \texttt{tot\_\allowbreak dif} & Decimale & kg & Totale della raccolta differenziata \\
+  \texttt{tot\_\allowbreak indiff}, \texttt{tot\_\allowbreak indiff\_\allowbreak anno} & Decimale & kg & Totale dei rifiuti indifferenziati \\
+  \texttt{tot\_\allowbreak rsu}, \texttt{tot\_\allowbreak rsu\_\allowbreak anno} & Decimale & kg & Totale dei rifiuti solidi urbani, pari alla somma di raccolta differenziata e indifferenziata \\
+  \texttt{tot\_\allowbreak scarti}, \texttt{tot\_\allowbreak scarti\_\allowbreak anno} & Decimale & kg & Scarti della lavorazione dei flussi raccolti in modo differenziato (solo file provinciale e regionale) \\
+  \texttt{tot\_\allowbreak percent\_\allowbreak diff\_\allowbreak anno}, \texttt{percentuale\_\allowbreak rd}, \texttt{rd} & Decimale & \% & Percentuale di raccolta differenziata sul totale dei rifiuti urbani \\
+  \texttt{prod\_\allowbreak procapite} & Decimale & kg/abitante & Produzione pro capite di rifiuti, riferita al mese \\
+  \texttt{trasmesso} & Testo & SI/NO & Indica se il Comune ha trasmesso i dati del mese \\
+  \texttt{data\_\allowbreak validazione} & Data & gg/mm/aaaa & Data di validazione della comunicazione \\
+\end{xltabular}
+}
+
+\subsection{Qualità e preparazione dei dati}
+\label{sec:rif-qualita}
+L'esame dei file ha evidenziato i seguenti problemi di qualità dei dati:
+\begin{itemize}
+  \item \textbf{Unità di misura}: tutti i quantitativi sono espressi in chilogrammi; per rendere leggibili i grafici i valori sono stati convertiti in tonnellate, dividendoli per \num{1000};
+  \item \textbf{Record con anno non valido}: sono presenti tre record con data nel 2050, uno in \texttt{rifiuti\_\allowbreak x\_\allowbreak tipologia.xlsx} (Foggia, con tutti i valori pari a zero), uno in \texttt{rsu\_\allowbreak per\_\allowbreak comune\_\allowbreak mese.xlsx} (San Paolo di Civitate, luglio 2050) e uno in \texttt{stato\_\allowbreak comunicazioni.xlsx}; si tratta di errori di inserimento e i record vanno esclusi;
+  \item \textbf{Anni incompleti}: il 2026 contiene dati fino a luglio e il 2006 solo una parte dei mesi (\num{169} record mensili per ARO a fronte dei circa \num{456} degli anni completi); inoltre il 2007 in \texttt{rsu\_\allowbreak puglia.xlsx} riporta una percentuale di raccolta differenziata del \SI{95,44}{\percent}, contro il \SI{12,35}{\percent} del 2008, valore incompatibile con una serie storica regolare;
+  \item \textbf{Copertura incompleta del file per frazione}: \texttt{rsu\_\allowbreak diff\_\allowbreak x\_\allowbreak gruppi.xlsx} contiene solo 46 record su un massimo di 78 combinazioni Provincia--anno (6 Province per 13 anni, dal 2010 al 2022). tra il 2010 e il 2014 è presente un solo record all'anno (nessuno nel 2013), Foggia compare dal 2015, Brindisi dal 2016 e Barletta-Andria-Trani solo dal 2020;
+  \item \textbf{Valori nulli}: nel file per frazione sono presenti valori nulli in quattro colonne (\texttt{vernici\_\allowbreak inchiostri\_\allowbreak adesivi\_\allowbreak resine} 5, \texttt{contenitori\_\allowbreak tfc} 1, \texttt{oli\_\allowbreak minerali} 1, \texttt{rifiuti\_\allowbreak urbani\_\allowbreak misti} 1); in \texttt{rsu\_\allowbreak per\_\allowbreak comune\_\allowbreak mese.xlsx} sono presenti 30 record con valori nulli e 33 con totale dei rifiuti pari a zero;
+  \item \textbf{Incoerenze nella percentuale di raccolta differenziata}: in \texttt{rsu\_\allowbreak per\_\allowbreak comune\_\allowbreak mese.xlsx}, in 337 record la percentuale riportata differisce di oltre 0,1 punti percentuali da quella ricalcolata come rapporto tra raccolta differenziata e totale dei rifiuti (con scostamenti fino a circa 10 punti);
+  \item \textbf{Denominazioni dei Comuni}: le denominazioni sono 259, mentre i Comuni pugliesi sono 257. La differenza è dovuta alla fusione di Presicce e Acquarica del Capo, che fino al 2019 compaiono come due Comuni distinti e successivamente come \textit{Presicce-Acquarica};
+  \item \textbf{Formattazione}: nei file sono presenti spazi finali (ad esempio i codici bacino come \texttt{BA1 }), date in formati diversi (testo \texttt{mm/aaaa}, data e ora, numero seriale di Excel) e, in \texttt{stato\_\allowbreak comunicazioni.xlsx}, due colonne con lo stesso nome \texttt{denominazione}. In \texttt{elenco\_\allowbreak impianti.csv} le \num{6307} righe si riducono a \num{5146} dopo aver eliminato gli spazi superflui e i duplicati;
+  \item \textbf{Denominazione della Provincia di Barletta-Andria-Trani}: compare come \textit{BARLETTA ANDRIA TRANI}, senza i trattini, mentre nel dataset degli incendi è indicata come \textit{BAT}.
+\end{itemize}
+
+\begin{criticita}[Discrepanza sui dati 2022]
+Per gli anni dal 2010 al 2020 il totale della raccolta differenziata di \texttt{rsu\_\allowbreak diff\_\allowbreak x\_\allowbreak gruppi.xlsx} coincide con quello di \texttt{rifiuti\_\allowbreak x\_\allowbreak tipologia.xlsx} (scostamento inferiore allo \SI{0,01}{\percent}), mentre nel 2021 ne rappresenta il \SIrange{92}{100}{\percent}. Nel 2022 invece il file per frazione riporta soltanto il \SIrange{22}{35}{\percent} del totale provinciale (ad esempio \num{97,2} mila tonnellate per Bari contro \num{346,5} mila), come riportato in Tabella~\ref{tab:rif-2022}. I dati disponibili non consentono di stabilire la causa della differenza (si può ipotizzare una trasmissione parziale del dettaglio per frazione). Le analisi sul 2022 basate sul file per frazione vanno quindi lette con cautela: la composizione percentuale è più affidabile dei valori assoluti.
+\end{criticita}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Raccolta differenziata nel 2022: confronto tra i due file provinciali (migliaia di tonnellate)}
+  \label{tab:rif-2022}
+  \begin{tabularx}{\textwidth}{@{}l r r r@{}}
+    \toprule
+    \textbf{Provincia} & \textbf{File per frazione} & \textbf{File dei totali} & \textbf{Copertura} \\
+    \midrule
+    Bari & \num{97.2} & \num{346.5} & \SI{28,1}{\percent} \\
+    Barletta-Andria-Trani & \num{35.8} & \num{111.2} & \SI{32,2}{\percent} \\
+    Brindisi & \num{34.8} & \num{112.9} & \SI{30,8}{\percent} \\
+    Foggia & \num{23.8} & \num{103.3} & \SI{23,0}{\percent} \\
+    Lecce & \num{49.7} & \num{221.8} & \SI{22,4}{\percent} \\
+    Taranto & \num{58.4} & \num{165.7} & \SI{35,3}{\percent} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Per l'analisi con \tableau sono state effettuate le seguenti operazioni di preparazione \verifica{verificare che corrispondano a quanto fatto in Tableau}:
+\begin{itemize}
+  \item trasformazione delle colonne delle frazioni in righe (\textit{pivot}), in modo da ottenere la dimensione \textit{Tipologia di rifiuto} e un'unica misura con il quantitativo raccolto;
+  \item raggruppamento delle dieci frazioni di minore entità (metallo, tessili, beni durevoli, farmaci, contenitori T e/o F, contenitori e accumulatori, vernici, inchiostri, adesivi e resine, oli vegetali, oli minerali e pneumatici usati) nella categoria \textit{Altri rifiuti}, per ridurre da 21 a 12 le tipologie rappresentate;
+  \item conversione dei quantitativi da chilogrammi a tonnellate, da cui il campo \textit{Tonnellate} utilizzato in \tableau, dove l'anno 2022 è poi impostato come filtro.
+\end{itemize}
+
+\subsection{Integrazione dei dataset}
+\label{sec:rif-integrazione}
+La dashboard sui rifiuti, realizzata con \tableau, utilizza esclusivamente la tabella \texttt{rsu\_\allowbreak diff\_\allowbreak x\_\allowbreak gruppi.xlsx}, per cui non è stata necessaria alcuna integrazione con altri file o dataset. Un'eventuale integrazione con il dataset \textit{Eventi incendi 2017 - 2024} sarebbe possibile tramite la Provincia e l'anno, con un periodo di sovrapposizione dal 2017 al 2022, a condizione di uniformare la denominazione della Provincia di Barletta-Andria-Trani (\textit{BAT} nel dataset degli incendi).

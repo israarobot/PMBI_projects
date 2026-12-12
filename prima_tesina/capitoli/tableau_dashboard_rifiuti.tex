@@ -1,0 +1,75 @@
+% =====================================================================
+% SEZIONE DA INSERIRE NEL CAPITOLO "Tableau: dashboard e visualizzazioni"
+% Sostituisce il segnaposto "Dashboard 1: [titolo]" (label sec:tableau-dash1).
+% Inserimento:  \input{capitoli/tableau_dashboard_rifiuti}
+% Immagine:     figure/dashboard_rifiuti.png (screenshot con la legenda visibile)
+% Cercare "verificare" per trovare i punti da controllare.
+% =====================================================================
+
+\providecommand{\verifica}[1]{\textcolor{red}{\textbf{[#1]}}}
+
+\section{Dashboard 1: Come è composta la raccolta differenziata?}
+\label{sec:tableau-dash-rifiuti}
+
+\subsection{Scopo e domande}
+
+La presente dashboard ha lo scopo di analizzare la raccolta differenziata dei rifiuti urbani nelle sei Province pugliesi, per capire quanto viene raccolto in ciascuna Provincia e da quali tipologie di rifiuto è composto il totale. L'indicatore analizzato è il quantitativo di rifiuti differenziati raccolti, espresso in tonnellate, rappresentato per Provincia e per tipologia di rifiuto. I dati utilizzati provengono dal file \texttt{rsu\_\allowbreak diff\_\allowbreak x\_\allowbreak gruppi.xlsx} del dataset \textit{Rifiuti urbani e raccolta differenziata in Puglia}, descritto nella Sezione~\ref{sec:ds-rifiuti}, e la dashboard si riferisce all'anno 2022.
+
+La dashboard risponde alle seguenti domande:
+\begin{itemize}
+  \item (descrittiva) Quanti rifiuti differenziati sono stati raccolti in ciascuna Provincia nel 2022?
+  \item (descrittiva) Quali tipologie di rifiuto compongono la raccolta differenziata e quali prevalgono?
+  \item (diagnostica) Quali Province presentano una composizione diversa dalle altre e con quali tipologie di rifiuto si spiega la differenza?
+\end{itemize}
+
+\subsection{Visualizzazioni e scelte progettuali}
+
+La dashboard è riportata in figura~\ref{fig:tableau-rifiuti} e contiene le seguenti visualizzazioni:
+\begin{itemize}
+  \item Grafico a barre impilate con la composizione dei rifiuti differenziati per Provincia nel 2022. Sull'asse delle ascisse sono riportate le sei Province (Bari, Barletta-Andria-Trani, Brindisi, Foggia, Lecce e Taranto), mentre sull'asse delle ordinate è riportato il quantitativo di rifiuti in tonnellate. Ogni barra è suddivisa in segmenti, ciascuno corrispondente a una tipologia di rifiuto;
+  \item Legenda per \textit{Tipologia di rifiuto}, che associa a ciascun colore una delle dodici tipologie rappresentate: Altri rifiuti, Altro, Carta, Frazione organica, Giardini, Inerti da c d, Ingombranti a recupero, Legno, Multimateriale, Plastica, Rifiuti urbani misti e Vetro.
+\end{itemize}
+
+\screenshot{figure/dashboard_rifiuti.png}{Dashboard 1 in \tableau: composizione dei rifiuti differenziati per Provincia, 2022}{fig:tableau-rifiuti}
+
+La scelta del grafico a barre impilate permette di rispondere contemporaneamente a due domande: l'altezza complessiva della barra indica il quantitativo totale di rifiuti differenziati raccolto in ciascuna Provincia, mentre l'altezza di ciascun segmento indica il contributo della singola tipologia. Il confronto tra le Province riguarda quindi sia il totale sia la composizione.
+
+Il file di origine contiene 21 frazioni merceologiche. Per mantenere leggibile il grafico, le dieci frazioni di minore entità (metallo, tessili, beni durevoli, farmaci, contenitori T e/o F, contenitori e accumulatori, vernici, inchiostri, adesivi e resine, oli vegetali, oli minerali e pneumatici usati) sono state raggruppate nella categoria \textit{Altri rifiuti}, che nel 2022 vale tra il \SI{2,2}{\percent} e il \SI{3,4}{\percent} del totale di ciascuna Provincia. La categoria \textit{Altro} resta separata, ma è inferiore allo \SI{0,2}{\percent} del totale in ogni Provincia e risulta quasi invisibile nel grafico. Poiché le tipologie sono dodici, è stata utilizzata una palette di colori categorica, in modo da distinguere con facilità i segmenti. Il titolo indica l'anno di riferimento e l'asse delle ordinate, intitolato \textit{Tonnellate}, riporta i valori in migliaia con la sigla K (da 0K a 100K).
+
+All'interno di questa dashboard viene utilizzata una sola misura, chiamata \textit{Tonnellate}, che corrisponde alla somma delle tonnellate di rifiuti raccolti, calcolata con l'espressione \texttt{SUM([Tonnellate])}; la conversione da chilogrammi a tonnellate è avvenuta nella fase di preparazione dei dati. Le dimensioni utilizzate sono \textit{Provincia}, che definisce le barre, e \textit{Tipologia di rifiuto}, che definisce i segmenti colorati. L'anno 2022 è impostato come filtro sul campo \textit{Anno}.
+
+Selezionando una tipologia nella legenda è possibile evidenziarla in tutte le barre, così da confrontarne il peso tra le Province \verifica{verificare l'interattività effettivamente attiva nella dashboard}.
+
+\subsection{Analisi descrittiva e diagnostica}
+
+\begin{evidenza}[Che cosa mostra la dashboard]
+Nel 2022 la Provincia con il maggior quantitativo di raccolta differenziata è Bari (\num{97,2} mila tonnellate), seguita da Taranto (\num{58,4}), Lecce (\num{49,7}), Barletta-Andria-Trani (\num{35,8}), Brindisi (\num{34,8}) e Foggia (\num{23,8}). In tutte le Province la frazione organica è la tipologia prevalente, con una quota tra il \SI{30,6}{\percent} (Taranto) e il \SI{44,2}{\percent} (Brindisi).
+\end{evidenza}
+
+La Tabella~\ref{tab:rif-composizione} riporta, per ciascuna Provincia, il totale e il peso delle principali tipologie di rifiuto.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Raccolta differenziata nel 2022: totale (migliaia di tonnellate) e quota delle principali tipologie}
+  \label{tab:rif-composizione}
+  \begin{tabularx}{\textwidth}{@{}l r r r r r@{}}
+    \toprule
+    \textbf{Provincia} & \textbf{Totale} & \textbf{Organica} & \textbf{Carta} & \textbf{Multimat.} & \textbf{Inerti} \\
+    \midrule
+    Bari & \num{97.2} & \SI{36,1}{\percent} & \SI{21,0}{\percent} & \SI{11,2}{\percent} & \SI{1,7}{\percent} \\
+    Barletta-Andria-Trani & \num{35.8} & \SI{41,4}{\percent} & \SI{14,9}{\percent} & \SI{7,2}{\percent} & \SI{2,4}{\percent} \\
+    Brindisi & \num{34.8} & \SI{44,2}{\percent} & \SI{15,3}{\percent} & \SI{12,1}{\percent} & \SI{3,1}{\percent} \\
+    Foggia & \num{23.8} & \SI{34,1}{\percent} & \SI{20,8}{\percent} & \SI{7,0}{\percent} & \SI{8,4}{\percent} \\
+    Lecce & \num{49.7} & \SI{40,4}{\percent} & \SI{16,9}{\percent} & \SI{7,6}{\percent} & \SI{3,2}{\percent} \\
+    Taranto & \num{58.4} & \SI{30,6}{\percent} & \SI{10,5}{\percent} & \SI{10,0}{\percent} & \SI{22,1}{\percent} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Lavorando sulla composizione, si osserva che in cinque Province su sei la tipologia più rilevante dopo la frazione organica è la carta, che pesa circa il \SI{21}{\percent} a Bari e a Foggia e tra il \SI{15}{\percent} e il \SI{17}{\percent} a Barletta-Andria-Trani, Brindisi e Lecce. Il multimateriale pesa tra il \SI{7}{\percent} e il \SI{12}{\percent} in tutte le Province e il vetro tra il \SI{6}{\percent} e il \SI{11}{\percent}. Lecce e Foggia presentano la quota di plastica più alta (rispettivamente \SI{7,0}{\percent} e \SI{6,3}{\percent}), mentre a Taranto la plastica pesa soltanto l'\SI{1,1}{\percent}.
+
+La differenza più evidente riguarda Taranto, dove la seconda tipologia per peso non è la carta ma gli inerti da costruzione e demolizione, con \num{12,9} mila tonnellate pari al \SI{22,1}{\percent} del totale, contro una quota tra l'\SI{1,7}{\percent} e il \SI{3,2}{\percent} in Bari, Barletta-Andria-Trani, Brindisi e Lecce e l'\SI{8,4}{\percent} a Foggia. Per capire se si tratti di una caratteristica stabile della Provincia, i dati degli anni precedenti mostrano che nel 2021 gli inerti di Taranto erano \num{4,7} mila tonnellate: il valore del 2022 è quindi oltre due volte e mezzo quello dell'anno precedente, nonostante il totale del file per frazione sia nel 2022 molto inferiore a quello del 2021 (\num{58,4} contro \num{148,4} mila tonnellate). I dati non consentono di stabilirne la causa, che potrebbe dipendere dai criteri con cui i Comuni contabilizzano i rifiuti da piccoli interventi di demolizione nella raccolta differenziata.
+
+\begin{criticita}[Limite sui valori assoluti del 2022]
+Per il 2022 il file per frazione riporta soltanto tra il \SI{22}{\percent} e il \SI{35}{\percent} del totale annuo di raccolta differenziata di ciascuna Provincia (Tabella~\ref{tab:rif-2022}). I valori assoluti del grafico sono quindi sottostimati e la graduatoria tra le Province non coincide con quella dei totali annui: Lecce (\num{221,8} mila tonnellate) supera Taranto (\num{165,7}), mentre nel grafico accade il contrario. Le considerazioni sulla composizione percentuale sono più affidabili di quelle sui valori assoluti.
+\end{criticita}
